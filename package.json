@@ -5,6 +5,9 @@
   "bin": {
     "yquaresma-skills": "bin/cli.js"
   },
+  "files": [
+    "bin"
+  ],
   "engines": {
     "node": ">=18"
   },
