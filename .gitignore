@@ -1,0 +1,63 @@
+# OS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# JetBrains (IntelliJ, WebStorm, PyCharm, Fleet, ...)
+.idea/
+*.iml
+*.iws
+.fleet/
+
+# VS Code and forks (Cursor, Windsurf, VSCodium)
+.vscode/
+.cursor/
+.windsurf/
+*.code-workspace
+
+# Zed
+.zed/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim / Neovim
+*.swp
+*.swo
+*.swn
+Session.vim
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.\#*
+.dir-locals.el
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Xcode / Nova
+xcuserdata/
+*.xcworkspace/
+.nova/
+
+# Node (npx installer)
+node_modules/
+npm-debug.log*
+.npm/
+*.tgz
+
+# Local secrets and scratch
+.env
+.env.*
+.envrc
+*.local
+*.log
