@@ -1,0 +1,6 @@
+interface:
+  display_name: "Feature Plan"
+  short_description: "Turn a PRD into a phased plan directory"
+  default_prompt: "Use $feature-plan to turn a PRD into a phased plan."
+policy:
+  allow_implicit_invocation: false

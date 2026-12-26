@@ -1,0 +1,4 @@
+interface:
+  display_name: "Branch Cleanup"
+  short_description: "Delete the local branches that have landed"
+  default_prompt: "Use $branch-cleanup to delete my local branches that have landed."

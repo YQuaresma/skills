@@ -1,0 +1,3 @@
+interface:
+  display_name: "Code Design"
+  short_description: "Shape interfaces and seams, audit shallow modules, compare designs"

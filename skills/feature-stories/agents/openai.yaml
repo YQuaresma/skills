@@ -1,0 +1,6 @@
+interface:
+  display_name: "Feature Stories"
+  short_description: "Break a PRD and plan into technical stories"
+  default_prompt: "Use $feature-stories to break a PRD and plan into stories."
+policy:
+  allow_implicit_invocation: false
