@@ -1,0 +1,3 @@
+interface:
+  display_name: "Grill Me"
+  short_description: "Question a plan in batches until nothing rests on a guess"

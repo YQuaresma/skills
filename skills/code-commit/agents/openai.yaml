@@ -1,0 +1,3 @@
+interface:
+  display_name: "Code Commit"
+  short_description: "Make a Conventional Commits commit and check its signature"

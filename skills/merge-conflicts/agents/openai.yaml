@@ -1,0 +1,3 @@
+interface:
+  display_name: "Merge Conflicts"
+  short_description: "Sort and resolve conflicts from a merge, rebase, cherry-pick or stash pop"

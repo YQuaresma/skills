@@ -1,0 +1,6 @@
+interface:
+  display_name: "Feature PRD"
+  short_description: "Write a grounded PRD from the current conversation"
+  default_prompt: "Use $feature-prd to write a PRD from this conversation."
+policy:
+  allow_implicit_invocation: false

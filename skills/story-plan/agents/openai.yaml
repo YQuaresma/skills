@@ -1,0 +1,6 @@
+interface:
+  display_name: "Story Plan"
+  short_description: "Plan one tracker story into an approved build plan"
+  default_prompt: "Use $story-plan to plan a story."
+policy:
+  allow_implicit_invocation: false
