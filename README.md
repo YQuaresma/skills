@@ -17,4 +17,4 @@ ln -s "$PWD"/skills/* ~/.claude/skills/              # all of them
 
 ## Folders the skills refer to
 
-Some skills name three folders by label, never by path: the Agent folder, the Agent temp folder and the Worktrees folder. Define them in your own `AGENTS.md`; [`AGENTS.example.md`](AGENTS.example.md) has wording to copy.
+Some skills name three folders by label, never by path: the Agent folder, the Agent temp folder and the Worktrees folder. Define them in your own `AGENTS.md`; the [`AGENTS.md`](AGENTS.md) in this repository shows the wording its owner uses.
