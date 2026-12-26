@@ -1,0 +1,13 @@
+{
+  "name": "yquaresma-skills",
+  "version": "0.0.0",
+  "description": "Installer for the YQuaresma agent skills",
+  "bin": {
+    "yquaresma-skills": "bin/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": "github:YQuaresma/skills",
+  "license": "UNLICENSED"
+}
