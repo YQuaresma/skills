@@ -10,8 +10,8 @@ const os = require("node:os");
 const path = require("node:path");
 
 const env = process.env;
-const skillsDir = env.SKILLS_DIR || path.join(os.homedir(), "Developer", "Repos", "skills");
-const agentDir = env.AGENT_SKILLS_DIR || path.join(os.homedir(), ".agents", "skills");
+const skillsDir = env.SKILLS_REPO_DIR || path.join(os.homedir(), "Developer", "Repos", "skills");
+const agentDir = env.SKILLS_AGENT_DIR || path.join(os.homedir(), ".agents", "skills");
 const repoUrl = env.SKILLS_REPO || "https://github.com/YQuaresma/skills.git";
 const branch = env.SKILLS_BRANCH || "main";
 
@@ -23,7 +23,7 @@ const USAGE = `Usage: npx github:YQuaresma/skills [command]
   check             report whether a newer release exists (exit 1 if so, 2 on failure)
   uninstall   remove the skill links (checkout and backups stay)
 
-Env: SKILLS_DIR (default ~/Developer/Repos/skills), AGENT_SKILLS_DIR
+Env: SKILLS_REPO_DIR (default ~/Developer/Repos/skills), SKILLS_AGENT_DIR
 (default ~/.agents/skills), SKILLS_REPO, SKILLS_BRANCH (default main, used for the clone).
 Releases are the git tags matching v<major>.<minor>.<patch>.`;
 
@@ -52,7 +52,7 @@ function install() {
   if (st && fs.existsSync(path.join(skillsDir, ".git"))) {
     console.log(`Using the existing checkout in ${skillsDir}`);
   } else if (st) {
-    throw new Error(`${skillsDir} exists and is not a git checkout; remove it or set SKILLS_DIR`);
+    throw new Error(`${skillsDir} exists and is not a git checkout; remove it or set SKILLS_REPO_DIR`);
   } else {
     fs.mkdirSync(path.dirname(skillsDir), { recursive: true });
     const r = git(["clone", "--quiet", "--branch", branch, repoUrl, skillsDir], {
@@ -143,7 +143,7 @@ function upToDate({ remote, local }) {
 
 function requireCheckout() {
   if (!fs.existsSync(path.join(skillsDir, ".git"))) {
-    throw new Error(`No checkout at ${skillsDir}. Run "install" first or set SKILLS_DIR.`);
+    throw new Error(`No checkout at ${skillsDir}. Run "install" first or set SKILLS_REPO_DIR.`);
   }
 }
 
