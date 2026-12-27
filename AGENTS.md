@@ -5,8 +5,8 @@ on conventions; the Rules and Details below always apply.
 
 ## Rules
 
-Source of truth for this list; mirrored by hand into `~/.agents/RULES.md`.
-Details holds what is not mirrored.
+Source of truth for this list; `RULES.md` in this repo mirrors it by hand, and
+omp re-sends that file every turn. Details holds what is not mirrored.
 
 ### Git and Pull Requests
 
