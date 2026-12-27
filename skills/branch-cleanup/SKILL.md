@@ -5,7 +5,7 @@ description: Use when the user wants local branches pruned or deleted. Not for l
 
 # Branch Cleanup
 
-`sys-branch.sh --delete-all` deletes the local branches whose work is already in the main branch.
+`sys-branch.sh --delete-all` deletes the local branches whose work is already in the main branch. The script ships with this repository; `npx github:YQuaresma/skills install` links it into `~/bin`.
 
 ## Hard rules
 
@@ -20,6 +20,7 @@ description: Use when the user wants local branches pruned or deleted. Not for l
 
 ## Gotchas
 
+- `sys-branch.sh: command not found`: the skills were not installed with the installer, or `~/bin` is not on `PATH`. Say so and stop; the script is the only safe way to delete.
 - Exit status 1 means a delete failed. Report it with the counts.
 - If the default branch can't be brought up to date with `origin`, the script stops and deletes nothing: pass its message on.
 - Branches that are not safe to delete get no line in the results. That is normal, not an error.
