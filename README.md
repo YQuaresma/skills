@@ -47,6 +47,7 @@ npx github:YQuaresma/skills uninstall        # remove the links; checkout and ba
 `upgrade`:
 
 - Fast-forwards the checkout to the latest release, or the one you name, and relinks, so added skills get a link and deleted ones lose theirs.
+  - It relinks even when the checkout is already at that release, so it also repairs missing links.
 - Refuses to run over local changes, never goes backwards and never merges.
 
 ### Manual install
