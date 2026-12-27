@@ -21,19 +21,21 @@ Set them in front of the command; all are optional.
 Nothing stores the values, so give every later command the same `SKILLS_REPO_DIR`, `SKILLS_AGENT_DIR` and `SKILLS_BIN_DIR` as `install`, or `export` them once in your shell startup file.
 
 ```bash
-SKILLS_REPO_DIR=~/src/skills SKILLS_AGENT_DIR=~/.codex/skills npx github:YQuaresma/skills install
-SKILLS_REPO_DIR=~/src/skills SKILLS_AGENT_DIR=~/.codex/skills npx github:YQuaresma/skills upgrade
+SKILLS_REPO_DIR=~/src/skills SKILLS_AGENT_DIR=~/.codex/skills npx 'github:YQuaresma/skills#semver:*' install
+SKILLS_REPO_DIR=~/src/skills SKILLS_AGENT_DIR=~/.codex/skills npx 'github:YQuaresma/skills#semver:*' upgrade
 ```
 
 ### Commands
 
 ```bash
-npx github:YQuaresma/skills                  # install
-npx github:YQuaresma/skills upgrade          # fast-forward to the latest release and relink
-npx github:YQuaresma/skills upgrade v1.2.0   # fast-forward to that release
-npx github:YQuaresma/skills check            # exit 0 up to date, 1 newer release, 2 check failed
-npx github:YQuaresma/skills uninstall        # remove the links; checkout and backups stay
+npx 'github:YQuaresma/skills#semver:*'                  # install
+npx 'github:YQuaresma/skills#semver:*' upgrade          # fast-forward to the latest release and relink
+npx 'github:YQuaresma/skills#semver:*' upgrade v1.2.0   # fast-forward to that release
+npx 'github:YQuaresma/skills#semver:*' check            # exit 0 up to date, 1 newer release, 2 check failed
+npx 'github:YQuaresma/skills#semver:*' uninstall        # remove the links; checkout and backups stay
 ```
+
+`#semver:*` makes npm run the CLI from the newest release tag, not from `main`; keep the quotes, or zsh expands the `*`.
 
 `install`:
 

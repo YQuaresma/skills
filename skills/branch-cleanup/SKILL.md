@@ -5,7 +5,7 @@ description: Use when the user wants local branches pruned or deleted. Not for l
 
 # Branch Cleanup
 
-`sys-branch.sh --delete-all` deletes the local branches whose work is already in the main branch. The script ships with this repository; `npx github:YQuaresma/skills install` links it into `~/bin`.
+`sys-branch.sh --delete-all` deletes the local branches whose work is already in the main branch. The script ships with this repository; `npx 'github:YQuaresma/skills#semver:*' install` links it into `~/bin`.
 
 ## Hard rules
 
