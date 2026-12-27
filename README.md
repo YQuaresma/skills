@@ -2,37 +2,68 @@
 
 Skills for coding agents (Claude Code, Codex, omp): each folder under `skills/` is one skill, a `SKILL.md` plus the files it links.
 
-This repository is a mirror. It is generated from a private repository and each change arrives as one snapshot pull request, so edits made here directly are overwritten by the next one. Open an issue instead.
+This repository owns the skills, `AGENTS.md` and `RULES.md`; the installer below links them into `~/.agents`. Change them here with a pull request.
 
 ## Install
 
 Needs Node 18 or later and `git`.
 
+### Variables
+
+Set them in front of the command; all are optional.
+
+- `SKILLS_REPO_DIR`: the repo checkout, default `~/Developer/Repos/skills`.
+- `SKILLS_AGENT_DIR`: where skills are linked; `AGENTS.md` and `RULES.md` go in its parent folder. Default `~/.agents/skills`.
+- `SKILLS_REPO`: the URL `install` clones; no other command reads it. Default `https://github.com/YQuaresma/skills.git`.
+- `SKILLS_BRANCH`: the branch `install` clones; no other command reads it. Default `main`.
+
+Nothing stores the values, so give every later command the same `SKILLS_REPO_DIR` and `SKILLS_AGENT_DIR` as `install`, or `export` them once in your shell startup file.
+
 ```bash
-npx github:YQuaresma/skills             # install
-npx github:YQuaresma/skills upgrade     # fast-forward to the latest release and relink
+SKILLS_REPO_DIR=~/src/skills SKILLS_AGENT_DIR=~/.codex/skills npx github:YQuaresma/skills install
+SKILLS_REPO_DIR=~/src/skills SKILLS_AGENT_DIR=~/.codex/skills npx github:YQuaresma/skills upgrade
+```
+
+### Commands
+
+```bash
+npx github:YQuaresma/skills                  # install
+npx github:YQuaresma/skills upgrade          # fast-forward to the latest release and relink
 npx github:YQuaresma/skills upgrade v1.2.0   # fast-forward to that release
-npx github:YQuaresma/skills check       # exit 0 up to date, 1 newer release, 2 check failed
-npx github:YQuaresma/skills uninstall   # remove the links; checkout and backups stay
+npx github:YQuaresma/skills check            # exit 0 up to date, 1 newer release, 2 check failed
+npx github:YQuaresma/skills uninstall        # remove the links; checkout and backups stay
 ```
 
-`install` clones the repository, puts it on the latest release (the newest git tag `vMAJOR.MINOR.PATCH`; the tip of `main` if there is none), and places it in `~/Developer/Repos/skills` and links every skill into `~/.agents/skills`, plus `AGENTS.md` and `RULES.md` into `~/.agents`. A skill or file that already exists there is moved to `~/.agents/skills.backup/<timestamp>/` first. Start a new agent session afterwards. `upgrade` fast-forwards the checkout to the latest release (or the one you name) and relinks, so added and removed skills follow. It refuses on local changes, never goes backwards and never merges. Commits after the last release stay invisible until a new release is cut. There is no automatic new-version prompt; run `check` when you want to know.
+`install`:
 
-Cut a release (maintainers): from a clean, up-to-date `main`, run `scripts/release.sh patch|minor|major|vX.Y.Z` (add `--dry-run` to preview, `--yes` to skip the prompt). It tags and pushes the tag; `.github/workflows/release.yml` then creates the GitHub release with generated notes. `package.json` carries no real version; the git tag is the version.
+- Clones the repository into `SKILLS_REPO_DIR`; a folder that is already a git checkout is reused, any other existing folder stops the install.
+- Puts the checkout on the newest release tag (`vMAJOR.MINOR.PATCH`), or the tip of `main` while there is none.
+- Links every skill into `~/.agents/skills`, and `AGENTS.md` and `RULES.md` into `~/.agents`; anything else there stays.
+- Moves an existing skill or file in the way to `~/.agents/skills.backup/<timestamp>/` first.
+- Takes effect in new agent sessions only.
 
-Variables: `SKILLS_DIR` (checkout, default `~/Developer/Repos/skills`), `AGENT_SKILLS_DIR` (link target, default `~/.agents/skills`), `SKILLS_REPO` and `SKILLS_BRANCH`.
+`upgrade`:
 
-## Manual use
+- Fast-forwards the checkout to the latest release, or the one you name, and relinks, so added skills get a link and deleted ones lose theirs.
+- Refuses to run over local changes, never goes backwards and never merges.
 
-Copy or link the skills you want into your agent's skills folder:
+### Manual install
 
-```bash
-ln -s "$PWD"/skills/tdd ~/.claude/skills/tdd        # one skill
-ln -s "$PWD"/skills/* ~/.claude/skills/              # all of them
-```
+To pick skills yourself, or to skip npm, link them from a clone of this repository.
 
-`~/.codex/skills` and `~/.agents/skills` work the same way. A skill is read at the start of a session, so start a new one after changing it.
+- Link the skills you want into your agent's skills folder.
+  - Run from the clone:
 
-## Folders the skills refer to
+    ```bash
+    mkdir -p ~/.agents/skills
+    ln -s "$PWD"/skills/tdd ~/.agents/skills/tdd     # one skill
+    ln -s "$PWD"/skills/* ~/.agents/skills/          # all of them
+    ```
 
-Some skills name three folders by label, never by path: the Agent folder, the Agent temp folder and the Worktrees folder. Define them in your own `AGENTS.md`; the [`AGENTS.md`](AGENTS.md) in this repository shows the wording its owner uses.
+  - Other agents use their own folder, for example `~/.claude/skills` or `~/.codex/skills`.
+- Tell your agent which path each label means, in your own `AGENTS.md`, worded like the [one in this repository](AGENTS.md). Some skills name three folders by label, never by path; `install` covers them through the `AGENTS.md` it links.
+  - The Agent folder: documents you keep for a feature or an investigation (`~/Developer/AI/` in this repository's `AGENTS.md`).
+  - The Agent temp folder: throwaway files (`~/Developer/AI/_tmp/`).
+  - The Worktrees folder: git worktrees that agents create (`~/Developer/Worktrees/`).
+- Start a new agent session after adding or changing a skill.
+- Updating is a `git pull` in the clone: the links point into it.

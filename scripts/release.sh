@@ -1,7 +1,8 @@
 #!/bin/sh
 # Cut a release: tag the tip of the branch as vMAJOR.MINOR.PATCH and push the
 # tag. The GitHub release itself is created by .github/workflows/release.yml.
-# Maintainer tool; installs never run it.
+# Maintainer tool; installs never run it. package.json carries no real version:
+# the git tag is the version.
 #
 #   scripts/release.sh patch|minor|major|vX.Y.Z [--dry-run] [--yes]
 #
@@ -21,7 +22,7 @@ for arg in "$@"; do
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
-[ -n "$bump" ] || { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+[ -n "$bump" ] || { sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 cd "$(dirname "$0")/.."
 git fetch --quiet --tags origin "$branch"
