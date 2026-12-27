@@ -12,6 +12,7 @@ const path = require("node:path");
 const env = process.env;
 const skillsDir = env.SKILLS_REPO_DIR || path.join(os.homedir(), "Developer", "Repos", "skills");
 const agentDir = env.SKILLS_AGENT_DIR || path.join(os.homedir(), ".agents", "skills");
+const binDir = env.SKILLS_BIN_DIR || path.join(os.homedir(), "bin");
 const repoUrl = env.SKILLS_REPO || "https://github.com/YQuaresma/skills.git";
 const branch = env.SKILLS_BRANCH || "main";
 
@@ -21,10 +22,11 @@ const USAGE = `Usage: npx github:YQuaresma/skills [command]
   upgrade [vX.Y.Z]  fast-forward the checkout to the latest release (or the given
                     one) and relink
   check             report whether a newer release exists (exit 1 if so, 2 on failure)
-  uninstall   remove the skill links (checkout and backups stay)
+  uninstall         remove the links (checkout and backups stay)
 
 Env: SKILLS_REPO_DIR (default ~/Developer/Repos/skills), SKILLS_AGENT_DIR
-(default ~/.agents/skills), SKILLS_REPO, SKILLS_BRANCH (default main, used for the clone).
+(default ~/.agents/skills), SKILLS_BIN_DIR (default ~/bin), SKILLS_REPO,
+SKILLS_BRANCH (default main, used for the clone).
 Releases are the git tags matching v<major>.<minor>.<patch>.`;
 
 function git(args, { cwd = skillsDir, inherit = false } = {}) {
@@ -69,11 +71,15 @@ function install() {
     console.log(tag ? `Release ${tag}` : "No releases yet; using the tip of the branch");
   }
   link();
+  if (!(env.PATH || "").split(path.delimiter).includes(binDir)) {
+    console.log(`\n${binDir} is not on your PATH; add it so the agent can run ${binScripts.join(", ")}.`);
+  }
   console.log("\nInstalled. Skills are read at the start of a session, so start a new one.");
   console.log("Update with: npx github:YQuaresma/skills upgrade");
 }
 
 const rootFiles = ["AGENTS.md", "RULES.md"];
+const binScripts = ["sys-branch.sh"]; // from bin/ of the checkout, linked into binDir
 
 // Link `from` at `to`; move anything in the way to `backup` first.
 function linkOne(from, to, backup, label) {
@@ -107,6 +113,11 @@ function link() {
 
   for (const name of rootFiles) {
     linkOne(path.join(skillsDir, name), path.join(path.dirname(agentDir), name), backup, name);
+  }
+
+  fs.mkdirSync(binDir, { recursive: true });
+  for (const name of binScripts) {
+    linkOne(path.join(skillsDir, "bin", name), path.join(binDir, name), backup, name);
   }
 
   for (const name of fs.readdirSync(agentDir)) {
@@ -201,6 +212,13 @@ function uninstall() {
   for (const name of rootFiles) {
     const p = path.join(path.dirname(agentDir), name);
     if (lstat(p)?.isSymbolicLink() && fs.readlinkSync(p) === path.join(skillsDir, name)) {
+      fs.unlinkSync(p);
+      console.log(`removed ${name}`);
+    }
+  }
+  for (const name of binScripts) {
+    const p = path.join(binDir, name);
+    if (lstat(p)?.isSymbolicLink() && fs.readlinkSync(p) === path.join(skillsDir, "bin", name)) {
       fs.unlinkSync(p);
       console.log(`removed ${name}`);
     }

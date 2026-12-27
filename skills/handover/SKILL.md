@@ -24,9 +24,9 @@ Write one document that lets a new session carry on without this conversation. T
    - When that file exists and is not an earlier handover of this work, use `<slug>/handover-<slug>-<repo>.md`, then `-2`, `-3`.
    - Done when the path is free or is this work's own earlier handover.
 3. **Write it** with the template below, most useful for the next session's purpose first inside each section.
-   - Refer to lasting things (repo files, Agent folder documents, URLs, commit SHAs) by path or link. Copy in the content of anything a fresh session may not be able to open (`local://`, `agent://`, `history://`, the Agent temp folder).
+   - Refer to lasting things (repo files, Agent folder documents, URLs, commit SHAs) by path or link. Copy in the content of anything a fresh session may not be able to open (the Agent temp folder, and in omp `local://`, `agent://` and `history://` links).
    - Leave out personal data the work does not need.
-   - For a skill the next agent should use, write ``load the `<name>` skill``. For a skill missing from your own list, read its `SKILL.md` (`skill://<name>` in omp) to confirm it exists and sets `disable-model-invocation: true`, then write `` ask the user to run `<name>` ``.
+   - For a skill the next agent should use, write ``load the `<name>` skill``. For a skill missing from your own list, read its `SKILL.md` (`skill://<name>` in omp, otherwise the file in your skills folder) to confirm it exists and sets `disable-model-invocation: true`, then write `` ask the user to run `<name>` ``.
    - Done when every heading is filled or says "none".
 4. **Read it as a stranger.**
    - Check that "Start here" alone tells a newcomer what to do first, and scan the file for tokens, keys, passwords and URLs with credentials.

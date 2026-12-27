@@ -14,10 +14,11 @@ Set them in front of the command; all are optional.
 
 - `SKILLS_REPO_DIR`: the repo checkout, default `~/Developer/Repos/skills`.
 - `SKILLS_AGENT_DIR`: where skills are linked; `AGENTS.md` and `RULES.md` go in its parent folder. Default `~/.agents/skills`.
+- `SKILLS_BIN_DIR`: where scripts from `bin/` are linked, for the skills that run them. Default `~/bin`.
 - `SKILLS_REPO`: the URL `install` clones; no other command reads it. Default `https://github.com/YQuaresma/skills.git`.
 - `SKILLS_BRANCH`: the branch `install` clones; no other command reads it. Default `main`.
 
-Nothing stores the values, so give every later command the same `SKILLS_REPO_DIR` and `SKILLS_AGENT_DIR` as `install`, or `export` them once in your shell startup file.
+Nothing stores the values, so give every later command the same `SKILLS_REPO_DIR`, `SKILLS_AGENT_DIR` and `SKILLS_BIN_DIR` as `install`, or `export` them once in your shell startup file.
 
 ```bash
 SKILLS_REPO_DIR=~/src/skills SKILLS_AGENT_DIR=~/.codex/skills npx github:YQuaresma/skills install
@@ -39,6 +40,7 @@ npx github:YQuaresma/skills uninstall        # remove the links; checkout and ba
 - Clones the repository into `SKILLS_REPO_DIR`; a folder that is already a git checkout is reused, any other existing folder stops the install.
 - Puts the checkout on the newest release tag (`vMAJOR.MINOR.PATCH`), or the tip of `main` while there is none.
 - Links every skill into `~/.agents/skills`, and `AGENTS.md` and `RULES.md` into `~/.agents`; anything else there stays.
+- Links `sys-branch.sh`, which `branch-cleanup` runs, into `~/bin`, and tells you when that folder is not on your `PATH`.
 - Moves an existing skill or file in the way to `~/.agents/skills.backup/<timestamp>/` first.
 - Takes effect in new agent sessions only.
 
@@ -65,5 +67,6 @@ To pick skills yourself, or to skip npm, link them from a clone of this reposito
   - The Agent folder: documents you keep for a feature or an investigation (`~/Developer/AI/` in this repository's `AGENTS.md`).
   - The Agent temp folder: throwaway files (`~/Developer/AI/_tmp/`).
   - The Worktrees folder: git worktrees that agents create (`~/Developer/Worktrees/`).
+- Link `bin/sys-branch.sh` into a folder on your `PATH`; `branch-cleanup` runs it.
 - Start a new agent session after adding or changing a skill.
 - Updating is a `git pull` in the clone: the links point into it.

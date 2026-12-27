@@ -29,7 +29,7 @@ Sort the conflicted files by kind first, then treat each kind its own way. A fil
    4. *Guarded.* Leave unresolved and prepare the options for step 5.
    - Stage each resolved file, only the ones you resolved.
    - Done when the only unmerged paths left are guarded ones, `git diff --cached --check` is silent, and `git diff AUTO_MERGE` (in a merge) shows nothing you didn't mean to change.
-4. **Run the project's checks.** Find them in its config (typically type check, tests, format) and fix what the merge broke. If a resolution changed a signature, type, constant or export, search for its other uses (`rg <name>`): checks miss callers in untyped code such as shell scripts.
+4. **Run the project's checks.** Find them in its config (typically type check, tests, format) and fix what the merge broke. If a resolution changed a signature, type, constant or export, search for its other uses (`grep -rn <name> .`, or `rg <name>`): checks miss callers in untyped code such as shell scripts.
    - Done when every check passes, or you can show it already failed before the merge.
 5. **Show and finish.** In one message give the per-file summary (which intent won, the trade-off, judgement calls first), plus each guarded file with its options and your pick, and ask to finish. Apply the answers, re-run step 4 for any file that changed, then finish the operation as the next section says.
    - Done when `git status` shows no operation in progress and nothing unmerged, and `git log -1 --pretty="%h %G? %GK"` shows `G` for a commit just made (report any other letter).

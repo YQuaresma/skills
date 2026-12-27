@@ -5,7 +5,7 @@ description: Use when the user asks to open, update or merge a pull request. Not
 
 # Pull Request
 
-Two jobs, picked from the request. Both use `gh`.
+Two jobs, picked from the request. Both use `gh`, the GitHub CLI, installed and signed in (`gh auth status`).
 
 - **Publish:** open a PR, or push more commits to an open one.
 - **Merge:** squash-merge a PR.

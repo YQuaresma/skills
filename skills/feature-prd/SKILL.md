@@ -2,7 +2,6 @@
 name: feature-prd
 description: Use when the user asks for a PRD written from the current conversation; plans and stories belong to feature-plan and feature-stories.
 disable-model-invocation: true
-author: NasCarreras
 ---
 
 # Feature PRD
@@ -33,7 +32,7 @@ The PRD comes from the conversation, the code and the design material. It does n
    - Done when each seam is named and shows either the path of the existing one or "new".
 6. **Confirm in one message.** Put these in a single message: the seams from step 5, the area codes, any decision that stayed ambiguous, and, unless the user gave one, a project acronym you propose from the project name (`Parent Lounge` becomes `PL`; stories carry it as a prefix).
    - Done when the user has agreed to the seams, the area codes and the acronym.
-7. **Write the PRD** from [`PRD-TEMPLATE.md`](PRD-TEMPLATE.md). Settled decisions go to Decisions with their reason; unsettled points go to Open questions. The **Author** row copies this skill's frontmatter `author`.
+7. **Write the PRD** from [`PRD-TEMPLATE.md`](PRD-TEMPLATE.md). Settled decisions go to Decisions with their reason; unsettled points go to Open questions. The **Author** row is `git config user.name`; when that is empty, leave `<author>` for the user to fill in.
    - Done when the file exists and you have reported its path and the open items that need sign-off.
 
 ## Writing rules
