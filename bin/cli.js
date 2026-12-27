@@ -185,6 +185,7 @@ function upgrade() {
   if (!t) throw new Error("skills: fetch failed");
   if (upToDate(t)) {
     console.log(`skills: already at or past ${t.tag}`);
+    link();
     return;
   }
   if (git(["status", "--porcelain"]).out) {
