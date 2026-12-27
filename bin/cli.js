@@ -152,6 +152,13 @@ function upToDate({ remote, local }) {
   return remote === local || git(["merge-base", "--is-ancestor", remote, "HEAD"]).ok;
 }
 
+// One line for "nothing to update": at the release, or already past it.
+function describeUpToDate({ tag, remote, local }, what) {
+  return remote === local
+    ? `skills: up to date at ${tag}`
+    : `skills: nothing to update; this checkout is already past ${what} ${tag}`;
+}
+
 function requireCheckout() {
   if (!fs.existsSync(path.join(skillsDir, ".git"))) {
     throw new Error(`No checkout at ${skillsDir}. Run "install" first or set SKILLS_REPO_DIR.`);
@@ -172,7 +179,7 @@ function check() {
     return 2;
   }
   if (upToDate(t)) {
-    console.log(`skills: up to date (latest release ${t.tag})`);
+    console.log(describeUpToDate(t, "latest release"));
     return 0;
   }
   console.log(`skills: release ${t.tag} is available`);
@@ -184,7 +191,7 @@ function upgrade() {
   const t = fetchTarget(process.argv[3]);
   if (!t) throw new Error("skills: fetch failed");
   if (upToDate(t)) {
-    console.log(`skills: already at or past ${t.tag}`);
+    console.log(describeUpToDate(t, "release"));
     link();
     return;
   }
