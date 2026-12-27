@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// npx installer. Self-contained: it does not call anything in tools/ (that is
-// the separate curl/shell installer). Both produce the same layout, so either
-// can update what the other installed.
+// npx installer. Run it as `npx 'github:YQuaresma/skills#semver:*'`: the
+// `#semver:*` suffix makes npm fetch the newest release tag instead of main.
 "use strict";
 
 const { spawnSync } = require("node:child_process");
@@ -16,7 +15,9 @@ const binDir = env.SKILLS_BIN_DIR || path.join(os.homedir(), "bin");
 const repoUrl = env.SKILLS_REPO || "https://github.com/YQuaresma/skills.git";
 const branch = env.SKILLS_BRANCH || "main";
 
-const USAGE = `Usage: npx github:YQuaresma/skills [command]
+const NPX = "npx 'github:YQuaresma/skills#semver:*'";
+
+const USAGE = `Usage: ${NPX} [command]
 
   install           clone the repo at the latest release and link every skill (default)
   upgrade [vX.Y.Z]  fast-forward the checkout to the latest release (or the given
@@ -75,7 +76,7 @@ function install() {
     console.log(`\n${binDir} is not on your PATH; add it so the agent can run ${binScripts.join(", ")}.`);
   }
   console.log("\nInstalled. Skills are read at the start of a session, so start a new one.");
-  console.log("Update with: npx github:YQuaresma/skills upgrade");
+  console.log(`Update with: ${NPX} upgrade`);
 }
 
 const rootFiles = ["AGENTS.md", "RULES.md"];
