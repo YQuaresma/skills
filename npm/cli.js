@@ -9,9 +9,10 @@ const os = require("node:os");
 const path = require("node:path");
 
 const env = process.env;
-const skillsDir = env.SKILLS_REPO_DIR || path.join(os.homedir(), "Developer", "Repos", "skills");
-const agentDir = env.SKILLS_AGENT_DIR || path.join(os.homedir(), ".agents", "skills");
-const binDir = env.SKILLS_BIN_DIR || path.join(os.homedir(), "bin");
+const home = path.resolve(env.SKILLS_HOME || os.homedir());
+const skillsDir = env.SKILLS_REPO_DIR || path.join(home, "Developer", "Repos", "skills");
+const agentDir = env.SKILLS_AGENT_DIR || path.join(home, ".agents", "skills");
+const binDir = env.SKILLS_BIN_DIR || path.join(home, "bin");
 const repoUrl = env.SKILLS_REPO || "https://github.com/YQuaresma/skills.git";
 const branch = env.SKILLS_BRANCH || "main";
 
@@ -25,7 +26,9 @@ const USAGE = `Usage: ${NPX} [command]
   check             report whether a newer release exists (exit 1 if so, 2 on failure)
   uninstall         remove the links (checkout and backups stay)
 
-Env: SKILLS_REPO_DIR (default ~/Developer/Repos/skills), SKILLS_AGENT_DIR
+Env: SKILLS_HOME (default your home folder; the defaults below and the tool
+folders ~/.claude, ~/.copilot, ~/.gemini, ~/.omp, ~/.pi live under it),
+SKILLS_REPO_DIR (default ~/Developer/Repos/skills), SKILLS_AGENT_DIR
 (default ~/.agents/skills), SKILLS_BIN_DIR (default ~/bin), SKILLS_REPO,
 SKILLS_BRANCH (default main, used for the clone).
 Releases are the git tags matching v<major>.<minor>.<patch>.`;
@@ -80,6 +83,31 @@ function install() {
 }
 
 const rootFiles = ["AGENTS.md", "RULES.md"];
+// Instruction files other tools read from their own folder. Each row is
+// [tool folder, link path inside it, what it links to]; a row is skipped when
+// the tool folder does not exist. `target` is "skills" (agentDir) or a file in
+// agentDir's parent.
+const toolLinks = [
+  [".claude", "skills", "skills"],
+  [".claude", "CLAUDE.md", "AGENTS.md"],
+  [".copilot", "copilot-instructions.md", "AGENTS.md"],
+  [".gemini", "GEMINI.md", "AGENTS.md"],
+  [".omp", path.join("agent", "AGENTS.md"), "AGENTS.md"],
+  [".omp", path.join("agent", "RULES.md"), "RULES.md"],
+  [".pi", path.join("agent", "AGENTS.md"), "AGENTS.md"],
+  [".pi", path.join("agent", "RULES.md"), "RULES.md"],
+];
+
+// Resolve the rows whose tool folder exists to { to, from, label }.
+function installedToolLinks() {
+  return toolLinks
+    .filter(([tool]) => fs.existsSync(path.join(home, tool)))
+    .map(([tool, rel, target]) => ({
+      to: path.join(home, tool, rel),
+      from: target === "skills" ? agentDir : path.join(path.dirname(agentDir), target),
+      label: path.join(tool, rel),
+    }));
+}
 const binScripts = ["sys-branch.sh"]; // from bin/ of the checkout, linked into binDir
 
 // Link `from` at `to`; move anything in the way to `backup` first.
@@ -88,7 +116,7 @@ function linkOne(from, to, backup, label) {
   if (st?.isSymbolicLink() && fs.readlinkSync(to) === from) return;
   if (st) {
     fs.mkdirSync(backup, { recursive: true });
-    fs.renameSync(to, path.join(backup, path.basename(to)));
+    fs.renameSync(to, path.join(backup, label.replace(/^\./, "").replaceAll(path.sep, "_")));
     console.log(`backed up ${label} to ${backup}/`);
   }
   fs.symlinkSync(from, to);
@@ -114,6 +142,11 @@ function link() {
 
   for (const name of rootFiles) {
     linkOne(path.join(skillsDir, name), path.join(path.dirname(agentDir), name), backup, name);
+  }
+
+  for (const { to, from, label } of installedToolLinks()) {
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    linkOne(from, to, backup, label);
   }
 
   fs.mkdirSync(binDir, { recursive: true });
@@ -223,6 +256,12 @@ function uninstall() {
     if (lstat(p)?.isSymbolicLink() && fs.readlinkSync(p) === path.join(skillsDir, name)) {
       fs.unlinkSync(p);
       console.log(`removed ${name}`);
+    }
+  }
+  for (const { to: p, from, label } of installedToolLinks()) {
+    if (lstat(p)?.isSymbolicLink() && fs.readlinkSync(p) === from) {
+      fs.unlinkSync(p);
+      console.log(`removed ${label}`);
     }
   }
   for (const name of binScripts) {

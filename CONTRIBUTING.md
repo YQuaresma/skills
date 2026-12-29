@@ -5,13 +5,13 @@ Notes for working on this repository. They are not part of any skill: skills sta
 ## Changes
 
 - Change skills, `AGENTS.md` and `RULES.md` through a pull request, never directly on `main`.
-- `AGENTS.md` and `RULES.md` are linked into `~/.agents` by `bin/cli.js`, so they apply to every project. Keep rules for this repository only out of them; put them here.
+- `AGENTS.md` and `RULES.md` are linked into `~/.agents` by `npm/cli.js`, so they apply to every project. Keep rules for this repository only out of them; put them here.
 - `RULES.md` mirrors the Rules section of `AGENTS.md` by hand. Change both together.
 - Before editing a skill, read [`skills/write-agentic/SKILL.md`](skills/write-agentic/SKILL.md).
 
 ## Install and links
 
-What gets linked where, and the environment variables, are in the [README](README.md#install) and `bin/cli.js`.
+What gets linked where, and the environment variables, are in the [README](README.md#install) and `npm/cli.js`.
 
 ## Releases
 
