@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "description": "Installer for the YQuaresma agent skills",
   "bin": {
-    "yquaresma-skills": "bin/cli.js"
+    "yquaresma-skills": "npm/cli.js"
   },
   "files": [
-    "bin"
+    "npm"
   ],
   "engines": {
     "node": ">=18"
