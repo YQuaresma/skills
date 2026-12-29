@@ -27,7 +27,8 @@ const USAGE = `Usage: ${NPX} [command]
   uninstall         remove the links (checkout and backups stay)
 
 Env: SKILLS_HOME (default your home folder; the defaults below and the tool
-folders ~/.claude, ~/.copilot, ~/.gemini, ~/.omp, ~/.pi live under it),
+folders ~/.claude, ~/.codex, ~/.copilot, ~/.gemini, ~/.config/opencode, ~/.omp,
+~/.pi live under it),
 SKILLS_REPO_DIR (default ~/Developer/Repos/skills), SKILLS_AGENT_DIR
 (default ~/.agents/skills), SKILLS_BIN_DIR (default ~/bin), SKILLS_REPO,
 SKILLS_BRANCH (default main, used for the clone).
@@ -90,8 +91,10 @@ const rootFiles = ["AGENTS.md", "RULES.md"];
 const toolLinks = [
   [".claude", "skills", "skills"],
   [".claude", "CLAUDE.md", "AGENTS.md"],
+  [".codex", "AGENTS.md", "AGENTS.md"], // Codex reads skills from ~/.agents/skills itself
   [".copilot", "copilot-instructions.md", "AGENTS.md"],
   [".gemini", "GEMINI.md", "AGENTS.md"],
+  [path.join(".config", "opencode"), "AGENTS.md", "AGENTS.md"],
   [".omp", path.join("agent", "AGENTS.md"), "AGENTS.md"],
   [".omp", path.join("agent", "RULES.md"), "RULES.md"],
   [".pi", path.join("agent", "AGENTS.md"), "AGENTS.md"],
