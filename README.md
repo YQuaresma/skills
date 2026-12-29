@@ -12,7 +12,7 @@ Needs Node 18 or later and `git`.
 
 Set them in front of the command; all are optional.
 
-- `SKILLS_HOME`: the home folder. The defaults below and the tool folders (`~/.claude`, `~/.copilot`, `~/.gemini`, `~/.omp`, `~/.pi`) are resolved under it. Default your home folder.
+- `SKILLS_HOME`: the home folder. The defaults below and the tool folders (`~/.claude`, `~/.codex`, `~/.copilot`, `~/.gemini`, `~/.config/opencode`, `~/.omp`, `~/.pi`) are resolved under it. Default your home folder.
 - `SKILLS_REPO_DIR`: the repo checkout, default `~/Developer/Repos/skills`.
 - `SKILLS_AGENT_DIR`: where skills are linked; `AGENTS.md` and `RULES.md` go in its parent folder. Default `~/.agents/skills`.
 - `SKILLS_BIN_DIR`: where scripts from `bin/` are linked, for the skills that run them. Default `~/bin`.
@@ -49,8 +49,10 @@ npx 'github:YQuaresma/skills#semver:*' uninstall        # remove the links; chec
   |---|---|
   | `~/.claude/skills` | `~/.agents/skills` |
   | `~/.claude/CLAUDE.md` | `~/.agents/AGENTS.md` |
+  | `~/.codex/AGENTS.md` | `~/.agents/AGENTS.md` |
   | `~/.copilot/copilot-instructions.md` | `~/.agents/AGENTS.md` |
   | `~/.gemini/GEMINI.md` | `~/.agents/AGENTS.md` |
+  | `~/.config/opencode/AGENTS.md` | `~/.agents/AGENTS.md` |
   | `~/.omp/agent/AGENTS.md` | `~/.agents/AGENTS.md` |
   | `~/.omp/agent/RULES.md` | `~/.agents/RULES.md` |
   | `~/.pi/agent/AGENTS.md` | `~/.agents/AGENTS.md` |
